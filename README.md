@@ -1,4 +1,4 @@
-# Indovina la classifica — Torneo inaugurazione KickOff
+# Indovina la classifica — Torneo inaugurazione Micolani Tennis
 
 Sito per raccogliere i pronostici sul torneo di doppio (4 coppie). Ognuno mette in ordine le squadre dal 1° al 4° posto e scrive il proprio nome; chi indovina la classifica esatta vince.
 

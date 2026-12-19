@@ -74,7 +74,7 @@ export default function Home() {
   return (
     <main>
       <header className="top">
-        <p className="kicker">Inaugurazione KickOff Sport Center</p>
+        <p className="kicker">Inaugurazione Micolani Tennis</p>
         <h1>Indovina la classifica</h1>
         <p className="lead">
           Quattro coppie, un torneo di doppio. Metti le squadre in ordine dal 1° al 4° posto: chi indovina la
@@ -136,7 +136,7 @@ export default function Home() {
         <p className="count">{stato.totale} pronostici in gara</p>
       )}
 
-      <p className="foot">Torneo di inaugurazione · KickOff Sport Center, Cavallino</p>
+      <p className="foot">Torneo di inaugurazione · Micolani Tennis</p>
     </main>
   );
 }

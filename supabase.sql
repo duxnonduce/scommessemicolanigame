@@ -25,3 +25,8 @@ create unique index if not exists scommesse_nome_unico
 -- Il sito legge e scrive solo dal server con la service role key.
 alter table impostazioni enable row level security;
 alter table scommesse enable row level security;
+
+-- Necessario nei progetti Supabase recenti (tabelle non esposte di default)
+grant usage on schema public to service_role;
+grant all on table public.impostazioni, public.scommesse to service_role;
+notify pgrst, 'reload schema';

@@ -1,7 +1,7 @@
 import './globals.css';
 
 export const metadata = {
-  title: 'Indovina la classifica · Torneo KickOff',
+  title: 'Indovina la classifica · Micolani Tennis',
   description: 'Metti in ordine le 4 coppie del torneo di inaugurazione e vinci i premi.',
 };
 
