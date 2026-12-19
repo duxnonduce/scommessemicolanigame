@@ -5,6 +5,12 @@ import { punti } from '@/lib/teams';
 export const dynamic = 'force-dynamic';
 
 export async function GET() {
+  if (!process.env.SUPABASE_URL || !process.env.SUPABASE_SERVICE_ROLE_KEY) {
+    return NextResponse.json(
+      { errore: 'Configurazione mancante: aggiungi SUPABASE_URL e SUPABASE_SERVICE_ROLE_KEY su Vercel e fai Redeploy' },
+      { status: 500 }
+    );
+  }
   try {
     const imp = await leggiImpostazioni();
     const { data: righe, error } = await db().from('scommesse').select('nome, ordine');
@@ -22,6 +28,14 @@ export async function GET() {
     }
     return NextResponse.json(out, { headers: { 'Cache-Control': 'no-store' } });
   } catch (e) {
-    return NextResponse.json({ errore: 'Servizio non disponibile' }, { status: 500 });
+    const msg = String(e?.message || e?.code || e);
+    const hint = /impostazioni|scommesse|relation|schema cache|PGRST/i.test(msg)
+      ? 'Tabelle non trovate: esegui supabase.sql nel SQL Editor di Supabase'
+      : /Invalid API key|JWT|apikey|401/i.test(msg)
+      ? 'Chiave Supabase non valida: controlla SUPABASE_SERVICE_ROLE_KEY (deve essere la service_role)'
+      : /fetch failed|ENOTFOUND|Invalid URL/i.test(msg)
+      ? 'SUPABASE_URL non valido: copia il Project URL da Supabase (https://xxxx.supabase.co)'
+      : 'Errore Supabase: ' + msg;
+    return NextResponse.json({ errore: hint }, { status: 500 });
   }
 }

@@ -18,12 +18,17 @@ export default function Home() {
   const [invio, setInvio] = useState(false);
   const [errore, setErrore] = useState('');
   const [mia, setMia] = useState(null);
+  const [erroreStato, setErroreStato] = useState('');
 
   const carica = useCallback(async () => {
     try {
       const r = await fetch('/api/stato', { cache: 'no-store' });
-      if (r.ok) setStato(await r.json());
-    } catch {}
+      const j = await r.json().catch(() => ({}));
+      if (r.ok) { setStato(j); setErroreStato(''); }
+      else setErroreStato(j.errore || 'Sito momentaneamente non disponibile');
+    } catch {
+      setErroreStato('Connessione assente, riprovo…');
+    }
   }, []);
 
   useEffect(() => {
@@ -86,7 +91,8 @@ export default function Home() {
         onPick={(id) => setOrdine((o) => toggle(o, id))}
       />
 
-      {stato === null && <p className="count">Caricamento…</p>}
+      {stato === null && !erroreStato && <p className="count">Caricamento…</p>}
+      {stato === null && erroreStato && <p className="err">{erroreStato}</p>}
 
       {puoGiocare && (
         <form onSubmit={invia} noValidate>
